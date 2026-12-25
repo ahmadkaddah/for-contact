@@ -6,6 +6,8 @@
 
 [![Live Demo](https://img.shields.io/badge/▶_Live_Demo-Open-2ea44f?style=for-the-badge)](https://www.d7m0s.site)
 
+<img src="assets/banner.svg" alt="Ahmad Kaddah preview" width="800">
+
 </div>
 
 ---
