@@ -20,8 +20,13 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 const auth = firebase.auth();
-const storage = firebase.storage();
 
+// Firebase Storage now requires a paid Blaze plan, so image files stay on
+// Cloudinary (free) while login + gallery entries are protected by Firebase
+// Auth and Realtime Database rules. The preset must be restricted in the
+// Cloudinary console: images only, folder "studio", sensible size limit.
+const CLOUDINARY_CLOUD_NAME = 'dmnvus7x0';
+const CLOUDINARY_UPLOAD_PRESET = 'gallery-upload';
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const MAX_IMAGE_DIMENSION = 1600;
 const ALLOWED_IMAGE_HOSTS = [
@@ -240,23 +245,25 @@ async function uploadImage(file) {
     }
 
     const prepared = await prepareImage(file);
-    const extension = prepared.type === 'image/webp' ? 'webp'
-        : prepared.type === 'image/png' ? 'png'
-        : prepared.type === 'image/gif' ? 'gif' : 'jpg';
-    const random = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
-    const storageRef = storage.ref(`studio/${Date.now()}-${random}.${extension}`);
-    await storageRef.put(prepared, { contentType: prepared.type });
-    const url = await storageRef.getDownloadURL();
+    const formData = new FormData();
+    formData.append('file', prepared);
+    formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+    formData.append('folder', 'studio');
 
-    try {
-        await db.ref('gallery/images').push({
-            url,
-            timestamp: firebase.database.ServerValue.TIMESTAMP
-        });
-    } catch (error) {
-        try { await storageRef.delete(); } catch (cleanupError) { /* avoid orphan if possible */ }
-        throw error;
+    const response = await fetch(
+        `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+        { method: 'POST', body: formData }
+    );
+    if (!response.ok) throw new Error('Upload failed.');
+    const data = await response.json();
+    if (!data.secure_url || !isAllowedImageUrl(data.secure_url)) {
+        throw new Error('Upload failed.');
     }
+
+    await db.ref('gallery/images').push({
+        url: data.secure_url,
+        timestamp: firebase.database.ServerValue.TIMESTAMP
+    });
 }
 
 // Shrink large photos in the browser before upload to save space and bandwidth.
@@ -574,11 +581,6 @@ async function deleteImage(image) {
     }
     try {
         await db.ref(`gallery/images/${image.id}`).remove();
-        // New uploads live in Firebase Storage; remove the file too.
-        // Older Cloudinary files can only be removed from the Cloudinary console.
-        if (image.url.includes('firebasestorage.googleapis.com') || image.url.includes('storage.googleapis.com')) {
-            try { await storage.refFromURL(image.url).delete(); } catch (error) { /* entry already removed */ }
-        }
     } catch (error) {
         showErrorMessage('حدث خطأ أثناء حذف الصورة.');
     }
