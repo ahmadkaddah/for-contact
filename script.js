@@ -1,8 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    if (document.getElementById('visits')) {
-        initVisitCounter();
-    }
-
     updateFooterDate();
 
     if (document.getElementById('langToggle')) {
@@ -17,58 +13,32 @@ document.addEventListener('DOMContentLoaded', () => {
     initQREnvelope();
 });
 
-const firebaseConfig = {
-    apiKey: "AIzaSyBgEptr2h0L51zbJoHGYhdsn_0AtsNSgY0",
-    authDomain: "my-contact-93149.firebaseapp.com",
-    databaseURL: "https://my-contact-93149-default-rtdb.firebaseio.com",
-    messagingSenderId: "703234243497",
-    appId: "1:703234243497:web:5222998870477aca4722b8"
-};
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
-
-function initVisitCounter() {
-    const visitsElement = document.getElementById('visits');
-    const visitsRef = db.ref('visits');
-
-    visitsRef.transaction(currentVisits => {
-        return (currentVisits || 0) + 1;
-    }).then(snapshot => {
-        const visits = snapshot.snapshot.val();
-        visitsElement.textContent = visits;
-        if (visits === 1) {
-            alert('Welcome to your first visit! Enjoy exploring the links.');
-        }
-    }).catch(error => {
-        console.error('Error updating visit counter:', error);
-        visitsElement.textContent = '--';
-    });
-}
-
 function updateFooterDate(lang = 'ar') {
     const footerDateElement = document.getElementById('currentYear');
-    if (footerDateElement) {
-        const today = new Date();
-        const options = { year: 'numeric', month: 'long', day: 'numeric' };
-        const formattedDate = today.toLocaleDateString(lang === 'ar' ? 'ar-SA' : 'en-US', options);
-
-        const madeInText = lang === 'ar' ? 'صنع في سورية' : 'Made in Syria';
-
-        footerDateElement.innerHTML = `
-            <div>Ahmad Kaddah<br>${formattedDate}</div>
-            <div class="made-in-container">
-                <span class="made-in-text">${madeInText}</span>
-                <span class="syrian-flag"></span>
-            </div>
-        `;
-    }
+    if (!footerDateElement) return;
+    const formattedDate = new Date().toLocaleDateString(
+        lang === 'ar' ? 'ar-JO' : 'en-US',
+        { year: 'numeric', month: 'long', day: 'numeric' }
+    );
+    footerDateElement.textContent = '';
+    const line = document.createElement('div');
+    line.append(document.createTextNode('Ahmad Kaddah'), document.createElement('br'),
+        document.createTextNode(formattedDate));
+    const madeIn = document.createElement('div');
+    madeIn.className = 'made-in-container';
+    const madeInText = document.createElement('span');
+    madeInText.className = 'made-in-text';
+    madeInText.textContent = lang === 'ar' ? 'صنع في سورية' : 'Made in Syria';
+    const flag = document.createElement('span');
+    flag.className = 'syrian-flag';
+    madeIn.append(madeInText, flag);
+    footerDateElement.append(line, madeIn);
 }
 
 function initLanguageToggle() {
     const langToggle = document.getElementById('langToggle');
     const translations = {
         ar: {
-            visits: 'زيارات',
             instagram: 'انستغرام',
             twitter: 'تويتر',
             linkedin: 'لينكد إن',
@@ -83,7 +53,6 @@ function initLanguageToggle() {
             studio: 'الاستديو'
         },
         en: {
-            visits: 'Visits',
             instagram: 'Instagram',
             twitter: 'Twitter',
             linkedin: 'LinkedIn',
@@ -122,20 +91,13 @@ function initLanguageToggle() {
 }
 
 function updateTexts(texts, currentLang) {
-    const visitCounter = document.querySelector('.visit-counter');
-    if (visitCounter) {
-        visitCounter.childNodes[1].textContent = ` ${texts.visits} `;
-    }
     const devBanner = document.querySelector('.dev-banner');
     if (devBanner) {
         const arSpan = devBanner.querySelector('span[data-lang="ar"]');
         const enSpan = devBanner.querySelector('span[data-lang="en"]');
-        if (currentLang === 'ar') {
-            arSpan.style.display = 'block';
-            enSpan.style.display = 'none';
-        } else {
-            arSpan.style.display = 'none';
-            enSpan.style.display = 'block';
+        if (arSpan && enSpan) {
+            arSpan.style.display = currentLang === 'ar' ? 'block' : 'none';
+            enSpan.style.display = currentLang === 'ar' ? 'none' : 'block';
         }
     }
 
@@ -176,11 +138,15 @@ function updateTexts(texts, currentLang) {
 }
 
 function typeWriter(element, text, speed = 100) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        element.textContent = text;
+        return;
+    }
     let i = 0;
-    element.innerHTML = '';
+    element.textContent = '';
     function type() {
         if (i < text.length) {
-            element.innerHTML = text.substring(0, i + 1);
+            element.textContent = text.substring(0, i + 1);
             i++;
             setTimeout(type, speed);
         }
@@ -204,6 +170,7 @@ function initCertificateViewer() {
         img.addEventListener('click', function () {
             modal.style.display = 'block';
             modalImg.src = this.src;
+            modalImg.alt = this.alt || 'شهادة';
         });
     });
 
@@ -215,6 +182,9 @@ function initCertificateViewer() {
         if (event.target === modal) {
             modal.style.display = 'none';
         }
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') modal.style.display = 'none';
     });
 }
 
@@ -242,7 +212,7 @@ function initCertificatesPage() {
         const backButton = document.querySelector('.back-button');
         if (backButton) {
             const icon = backButton.querySelector('i');
-            backButton.innerHTML = '';
+            backButton.textContent = '';
             backButton.appendChild(icon);
             backButton.appendChild(document.createTextNode(` ${texts.backButton}`));
         }
@@ -279,7 +249,7 @@ function initProjectsPage() {
         const backButton = document.querySelector('.back-button');
         if (backButton) {
             const icon = backButton.querySelector('i');
-            backButton.innerHTML = '';
+            backButton.textContent = '';
             backButton.appendChild(icon);
             backButton.appendChild(document.createTextNode(` ${texts.backButton}`));
         }
@@ -287,7 +257,7 @@ function initProjectsPage() {
         const projectLinks = document.querySelectorAll('.project-link');
         projectLinks.forEach(link => {
             const icon = link.querySelector('i');
-            link.innerHTML = '';
+            link.textContent = '';
             link.appendChild(icon);
 
             if (link.href.includes('github.com')) {
@@ -303,14 +273,21 @@ function initProjectsPage() {
 
 function initQREnvelope() {
     const envelope = document.getElementById('envelope');
-    if (envelope) {
-        envelope.addEventListener('click', (e) => {
-            const isOpen = envelope.classList.toggle('open');
-            if (isOpen) {
-                createPetals(envelope);
-            }
-        });
-    }
+    if (!envelope) return;
+    const toggle = () => {
+        const isOpen = envelope.classList.toggle('open');
+        envelope.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            createPetals(envelope);
+        }
+    };
+    envelope.addEventListener('click', toggle);
+    envelope.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggle();
+        }
+    });
 }
 
 function createPetals(parent) {

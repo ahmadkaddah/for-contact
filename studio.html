@@ -4,30 +4,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="استديو أحمد قداح - معرض الصور">
-  <title>الاستديو</title>
+  <meta name="description" content="استديو أحمد قداح — معرض الصور.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="canonical" href="https://www.d7m0s.site/studio.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.d7m0s.site/studio.html">
+  <meta property="og:title" content="الاستديو | Ahmad Kaddah">
+  <meta property="og:description" content="استديو أحمد قداح — معرض الصور.">
+  <meta property="og:image" content="https://www.d7m0s.site/profile.jpg">
+  <title>الاستديو | Ahmad Kaddah</title>
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
-  <link rel="stylesheet" href="/styles.css?v=1.0">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="./styles.css?v=2">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
-  <script src="https://upload-widget.cloudinary.com/global/all.js" type="text/javascript"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
 </head>
 
 <body>
   <div class="container">
     <div class="gallery-top-header">
-      <a href="/index.html" class="back-button">
+      <a href="./index.html" class="back-button">
         <i class="fas fa-arrow-left"></i> <span data-lang="ar">العودة للصفحة الرئيسية</span><span data-lang="en"
           style="display: none;">Back to Home</span>
       </a>
       <div class="gallery-header-right">
-        <button class="admin-login-btn" id="adminLoginBtn" style="display: none;">
+        <button type="button" class="admin-login-btn" id="adminLoginBtn" style="display: none;">
           <i class="fas fa-lock"></i>
           <span data-lang="ar">تسجيل دخول</span>
           <span data-lang="en" style="display: none;">Login</span>
         </button>
-        <button class="lang-switch" id="langToggle">
+        <button type="button" class="lang-switch" id="langToggle" aria-label="Switch language / تغيير اللغة">
           <i class="fas fa-language"></i>
           <span>EN</span>
         </button>
@@ -51,7 +60,7 @@
             <span data-lang="ar">رفع صور جديدة</span>
             <span data-lang="en" style="display: none;">Upload New Images</span>
           </label>
-          <button class="logout-btn" id="logoutBtn">
+          <button type="button" class="logout-btn" id="logoutBtn">
             <i class="fas fa-sign-out-alt"></i>
             <span data-lang="ar">تسجيل خروج</span>
             <span data-lang="en" style="display: none;">Logout</span>
@@ -105,25 +114,28 @@
 
   <div id="loginModal" class="login-modal">
     <div class="login-modal-content">
-      <span class="login-close">&times;</span>
+      <button type="button" class="login-close" aria-label="إغلاق">&times;</button>
       <h2><span data-lang="ar">تسجيل الدخول</span><span data-lang="en" style="display: none;">Login</span></h2>
-      <p class="login-subtitle"><span data-lang="ar">أدخل كلمة المرور</span><span data-lang="en"
-          style="display: none;">Enter password</span></p>
+      <p class="login-subtitle"><span data-lang="ar">أدخل البريد الإلكتروني وكلمة المرور</span><span data-lang="en"
+          style="display: none;">Enter your email and password</span></p>
 
       <div id="loginError" style="display: none;">
         <i class="fas fa-exclamation-circle"></i>
-        <span data-lang="ar">كلمة المرور غير صحيحة</span>
-        <span data-lang="en" style="display: none;">Incorrect password</span>
+        <span data-lang="ar">بيانات الدخول غير صحيحة</span>
+        <span data-lang="en" style="display: none;">Incorrect login details</span>
       </div>
 
       <div class="password-input-wrapper">
-        <input type="password" id="adminPassword" class="login-input" placeholder="Password" autocomplete="off">
-        <button class="password-toggle" id="passwordToggle" type="button">
+        <input type="email" id="adminEmail" class="login-input" placeholder="Email" autocomplete="username">
+      </div>
+      <div class="password-input-wrapper">
+        <input type="password" id="adminPassword" class="login-input" placeholder="Password" autocomplete="current-password">
+        <button class="password-toggle" id="passwordToggle" type="button" aria-label="إظهار أو إخفاء كلمة المرور">
           <i class="fas fa-eye-slash"></i>
         </button>
       </div>
 
-      <button id="loginSubmitBtn" class="login-submit-btn">
+      <button type="button" id="loginSubmitBtn" class="login-submit-btn">
         <span data-lang="ar">دخول</span>
         <span data-lang="en" style="display: none;">Login</span>
       </button>
@@ -131,15 +143,15 @@
   </div>
 
   <div id="imageModal" class="gallery-modal">
-    <span class="gallery-close">&times;</span>
-    <img class="gallery-modal-content" id="modalImage" src="" alt="">
+    <button type="button" class="gallery-close" aria-label="إغلاق">&times;</button>
+    <img class="gallery-modal-content" id="modalImage" alt="صورة من الاستديو بحجم كبير">
     <div class="gallery-nav">
-      <button id="prevBtn" class="gallery-prev"><i class="fas fa-chevron-left"></i></button>
-      <button id="nextBtn" class="gallery-next"><i class="fas fa-chevron-right"></i></button>
+      <button type="button" id="prevBtn" class="gallery-prev" aria-label="الصورة السابقة"><i class="fas fa-chevron-left"></i></button>
+      <button type="button" id="nextBtn" class="gallery-next" aria-label="الصورة التالية"><i class="fas fa-chevron-right"></i></button>
     </div>
   </div>
 
-  <script src="/studio.js?v=1.0"></script>
+  <script src="./studio.js?v=2"></script>
 </body>
 
 </html>

@@ -4,40 +4,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="تواصل مع أحمد قداح - مطور شبكات وأمن سيبراني">
-  <meta name="keywords" content="Ahmad Kaddah, أحمد قداح, Cyber Security, Computer Networks">
-  <meta property="og:title" content="تواصل مع أحمد قداح">
-  <meta property="og:description" content="تواصل مع أحمد قداح - مطور شبكات وأمن سيبراني">
-  <meta property="og:image" content="./profile.jpg">
-  <title>دحموس</title>
+  <meta name="description" content="أحمد قداح (دحموس) — طالب شبكات وأمن سيبراني. روابطي ومشاريعي وشهاداتي بمكان واحد.">
+  <meta name="keywords" content="Ahmad Kaddah, أحمد قداح, دحموس, Cyber Security, Computer Networks">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="canonical" href="https://www.d7m0s.site/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.d7m0s.site/">
+  <meta property="og:title" content="أحمد قداح | Ahmad Kaddah">
+  <meta property="og:description" content="طالب شبكات وأمن سيبراني — روابطي ومشاريعي وشهاداتي بمكان واحد.">
+  <meta property="og:image" content="https://www.d7m0s.site/profile.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="أحمد قداح | Ahmad Kaddah">
+  <meta name="twitter:description" content="طالب شبكات وأمن سيبراني — روابطي ومشاريعي وشهاداتي بمكان واحد.">
+  <meta name="twitter:image" content="https://www.d7m0s.site/profile.jpg">
+  <title>أحمد قداح | Ahmad Kaddah</title>
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="styles.css?v=2">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
 </head>
 
 <body>
   <div class="container">
     <div class="profile">
       <div class="top-controls">
-        <button class="lang-switch" id="langToggle">
+        <button class="lang-switch" id="langToggle" type="button" aria-label="Switch language / تغيير اللغة">
           <i class="fas fa-language"></i>
           <span>EN</span>
         </button>
-        <div class="visit-counter"><i class="fas fa-eye"></i> زيارات <span id="visits">0</span></div>
       </div>
-      <img src="./profile.jpg" alt="الصورة الشخصية" class="profile-pic" loading="lazy">
+      <img src="./profile.jpg" alt="صورة أحمد قداح الشخصية" class="profile-pic" fetchpriority="high" decoding="async">
       <h1>Ahmad Kaddah</h1>
-      <div class="bio" id="typed-bio"></div>
+      <div class="bio" id="typed-bio">Computer Networks and Cyber Security</div>
     </div>
     <div class="links">
-      <a href="https://www.instagram.com/d7m0s" class="link-button"><i class="fab fa-instagram"></i> انستغرام</a>
-      <a href="https://twitter.com/d7m0s" class="link-button"><i class="fab fa-twitter"></i> تويتر</a>
-      <a href="https://www.linkedin.com/in/d7m0s" class="link-button"><i class="fab fa-linkedin"></i> لينكد إن</a>
-      <a href="https://wa.me/+962788103757" class="link-button"><i class="fab fa-whatsapp"></i> واتساب</a>
-      <a href="https://t.me/Do0oS" class="link-button"><i class="fab fa-telegram"></i> تيليجرام</a>
-      <a href="https://github.com/AhmadKaddah" class="link-button"><i class="fab fa-github"></i> جيتهاب</a>
+      <a href="https://www.instagram.com/d7m0s" class="link-button" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> انستغرام</a>
+      <a href="https://twitter.com/d7m0s" class="link-button" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i> تويتر</a>
+      <a href="https://www.linkedin.com/in/d7m0s" class="link-button" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> لينكد إن</a>
+      <a href="https://wa.me/+962788103757" class="link-button" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> واتساب</a>
+      <a href="https://t.me/Do0oS" class="link-button" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i> تيليجرام</a>
+      <a href="https://github.com/AhmadKaddah" class="link-button" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> جيتهاب</a>
       <a href="./certificates.html" class="link-button"><i class="fas fa-award"></i> شهاداتي</a>
       <a href="./projects.html" class="link-button"><i class="fas fa-code-branch"></i> مشاريعي</a>
       <a href="./studio.html" class="link-button"><i class="fas fa-images"></i>
@@ -51,22 +57,22 @@
     </div>
 
     <div class="question-buttons">
-      <a href="https://ahmadkaddah.github.io/Love-Test/" class="question-button">
+      <a href="https://ahmadkaddah.github.io/Love-Test/" class="question-button" target="_blank" rel="noopener noreferrer">
         <span data-lang="ar" style="display: block;">هل تحبني</span>
         <span data-lang="en" style="display: none;">Do U love me</span>
       </a>
-      <a href="https://matias.ma/nsfw/" class="question-button">
+      <a href="https://matias.ma/nsfw/" class="question-button" target="_blank" rel="noopener noreferrer">
         <span data-lang="ar" style="display: block;">هل تثق بي</span>
         <span data-lang="en" style="display: none;">Do U trust me</span>
       </a>
-      <a href="https://ahmadkaddah.github.io/Funny-Vid/" class="question-button" style="display: none;">
+      <a href="https://ahmadkaddah.github.io/Funny-Vid/" class="question-button" target="_blank" rel="noopener noreferrer" style="display: none;">
         <span data-lang="ar" style="display: block;">اضحك شوي</span>
         <span data-lang="en" style="display: none;">Laugh a bit</span>
       </a>
     </div>
 
     <div class="qr-section">
-      <div class="envelope-wrapper" id="envelope">
+      <div class="envelope-wrapper" id="envelope" role="button" tabindex="0" aria-expanded="false" aria-label="افتح الظرف للمفاجأة">
         <div class="envelope">
           <div class="flap"></div>
           <div class="body"></div>
@@ -77,7 +83,7 @@
         </div>
         <div class="letter">
           <div class="qr-container">
-            <img src="qr-code.png" alt="QR Code" class="qr-image">
+            <img src="qr-code.png" alt="رمز QR" class="qr-image" loading="lazy" decoding="async">
             <p class="qr-text" data-lang="ar">امسح الكود واستلم هديتك</p>
             <p class="qr-text" data-lang="en">Scan to receive your gift</p>
           </div>
@@ -95,7 +101,7 @@
       <p id="currentYear"></p>
     </div>
   </div>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 
 
