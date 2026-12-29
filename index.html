@@ -20,7 +20,7 @@
   <title>أحمد قداح | Ahmad Kaddah</title>
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
@@ -72,7 +72,7 @@
     </div>
 
     <div class="qr-section">
-      <div class="envelope-wrapper" id="envelope" role="button" tabindex="0" aria-expanded="false" aria-label="افتح الظرف للمفاجأة">
+      <div class="envelope-wrapper" id="envelope" role="button" tabindex="0" aria-expanded="false" aria-label="افتح الظرف لاستلام باقة ورد / Open the envelope for a flower bouquet">
         <div class="envelope">
           <div class="flap"></div>
           <div class="body"></div>
@@ -83,9 +83,23 @@
         </div>
         <div class="letter">
           <div class="qr-container">
-            <img src="qr-code.png" alt="رمز QR" class="qr-image" width="600" height="600" loading="lazy" decoding="async">
-            <p class="qr-text" data-lang="ar">امسح الكود واستلم هديتك</p>
-            <p class="qr-text" data-lang="en">Scan to receive your gift</p>
+            <img src="bouquet-qr.svg" alt="رمز QR لباقة ورد" class="qr-image" width="150" height="150" loading="lazy" decoding="async">
+            <p class="qr-text" data-lang="ar">امسح الكود واستلم باقتك 🌸</p>
+            <p class="qr-text" data-lang="en">Scan to receive your bouquet 🌸</p>
+            <a class="bouquet-btn" href="https://ahmadkaddah.github.io/flowers/index.html?name=%D8%B2%D8%A7%D8%A6%D8%B1+%D9%85%D9%88%D9%82%D8%B9%D9%8A&from=%D8%A3%D8%AD%D9%85%D8%AF+%D9%82%D8%AF%D8%A7%D8%AD&msg=%D8%B4%D9%83%D8%B1%D8%A7%D9%8B+%D9%84%D8%B2%D9%8A%D8%A7%D8%B1%D8%AA%D9%83+%D9%85%D9%88%D9%82%D8%B9%D9%8A%D8%8C+%D9%87%D8%A7%D9%8A+%D8%A8%D8%A7%D9%82%D8%A9+%D9%88%D8%B1%D8%AF+%D8%A5%D9%84%D9%83&occ=thanks&theme=0&flower=1" target="_blank" rel="noopener noreferrer">
+              <span data-lang="ar">افتح باقتك 🌸</span>
+              <span data-lang="en">Open your bouquet 🌸</span>
+            </a>
+            <div class="bouquet-share">
+              <button type="button" class="share-btn" id="copyBouquetLink">
+                <span data-lang="ar">نسخ الرابط</span>
+                <span data-lang="en">Copy link</span>
+              </button>
+              <a class="share-btn" href="https://wa.me/?text=%F0%9F%8C%B8%20%D8%A8%D8%A7%D9%82%D8%A9%20%D9%88%D8%B1%D8%AF%20%D9%85%D8%A8%D8%B1%D9%85%D8%AC%D8%A9%20%D8%A5%D9%84%D9%83%3A%20https%3A//ahmadkaddah.github.io/flowers/index.html%3Fname%3D%25D8%25B2%25D8%25A7%25D8%25A6%25D8%25B1%2B%25D9%2585%25D9%2588%25D9%2582%25D8%25B9%25D9%258A%26from%3D%25D8%25A3%25D8%25AD%25D9%2585%25D8%25AF%2B%25D9%2582%25D8%25AF%25D8%25A7%25D8%25AD%26msg%3D%25D8%25B4%25D9%2583%25D8%25B1%25D8%25A7%25D9%258B%2B%25D9%2584%25D8%25B2%25D9%258A%25D8%25A7%25D8%25B1%25D8%25AA%25D9%2583%2B%25D9%2585%25D9%2588%25D9%2582%25D8%25B9%25D9%258A%25D8%258C%2B%25D9%2587%25D8%25A7%25D9%258A%2B%25D8%25A8%25D8%25A7%25D9%2582%25D8%25A9%2B%25D9%2588%25D8%25B1%25D8%25AF%2B%25D8%25A5%25D9%2584%25D9%2583%26occ%3Dthanks%26theme%3D0%26flower%3D1" target="_blank" rel="noopener noreferrer">
+                <span data-lang="ar">مشاركة واتساب</span>
+                <span data-lang="en">WhatsApp</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -101,7 +115,7 @@
       <p id="currentYear"></p>
     </div>
   </div>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 
 

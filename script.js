@@ -207,7 +207,28 @@ function initQREnvelope() {
             createPetals(envelope);
         }
     };
-    envelope.addEventListener('click', toggle);
+    envelope.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        toggle();
+    });
+    const copyBtn = document.getElementById('copyBouquetLink');
+    if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+            const link = document.querySelector('.bouquet-btn')?.href;
+            if (!link) return;
+            try {
+                await navigator.clipboard.writeText(link);
+                const ar = copyBtn.querySelector('[data-lang="ar"]');
+                const en = copyBtn.querySelector('[data-lang="en"]');
+                if (ar) ar.textContent = 'تم النسخ ✓';
+                if (en) en.textContent = 'Copied ✓';
+                setTimeout(() => {
+                    if (ar) ar.textContent = 'نسخ الرابط';
+                    if (en) en.textContent = 'Copy link';
+                }, 2000);
+            } catch (err) { /* clipboard unavailable */ }
+        });
+    }
     envelope.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();

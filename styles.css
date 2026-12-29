@@ -2663,3 +2663,43 @@ html[lang="en"] .certificate-card {
     text-align: left;
     direction: ltr;
 }
+
+
+/* Envelope bouquet surprise */
+.envelope-wrapper.open {
+    width: 290px;
+    height: 372px;
+}
+.bouquet-btn {
+    display: inline-block;
+    background: linear-gradient(45deg, #ff4d6d, #c9184a);
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 11px 26px;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(201, 24, 74, 0.35);
+    transition: transform 0.2s ease;
+}
+.bouquet-btn:hover { transform: scale(1.05); }
+.bouquet-share { display: flex; gap: 8px; }
+.share-btn {
+    background: #fff0f3;
+    color: #a4133c;
+    border: 1px solid #ffb3c1;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+}
+.share-btn:hover { background: #ffe0e8; }
+@media screen and (max-width: 768px) {
+    .envelope-wrapper.open { width: 264px; height: 356px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .envelope-wrapper, .envelope-wrapper .letter, .bouquet-btn { transition: none; }
+}
