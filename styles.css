@@ -2659,3 +2659,11 @@ button.gallery-close {
         scroll-behavior: auto !important;
     }
 }
+
+/* English mode: left-align project/certificate text (mobile rules force RTL) */
+html[lang="en"] .project-content,
+html[lang="en"] .project-description,
+html[lang="en"] .certificate-card {
+    text-align: left;
+    direction: ltr;
+}
