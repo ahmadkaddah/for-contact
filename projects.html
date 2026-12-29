@@ -15,21 +15,29 @@
   <title>مشاريعي | Ahmad Kaddah</title>
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
 <body>
   <div class="container">
-    <a href="index.html" class="back-button">
-      <i class="fas fa-arrow-left"></i> العودة للصفحة الرئيسية
-    </a>
+    <div class="gallery-top-header">
+      <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i> <span data-lang="ar">العودة للصفحة الرئيسية</span><span data-lang="en" style="display: none;">Back to Home</span>
+      </a>
+      <div class="gallery-header-right">
+        <button type="button" class="lang-switch" id="langToggle" aria-label="Switch language / تغيير اللغة">
+          <i class="fas fa-language"></i>
+          <span>EN</span>
+        </button>
+      </div>
+    </div>
 <div class="dev-banner">
       <i class="fas fa-code"></i>
       <span data-lang="ar" style="display: block;">أعمل على مشاريع جديدة باستمرار... كل مشروع خطوة في رحلة التعلم</span>
       <span data-lang="en" style="display: none;">I'm constantly working on new projects... each one is a step in my learning journey!</span>
     </div>
-    <h1>مشاريعي</h1>
+    <h1><span data-lang="ar">مشاريعي</span><span data-lang="en" style="display: none;">My Projects</span></h1>
     <div class="projects-container">
 
       <div class="project-card">
@@ -37,10 +45,8 @@
           <img src="./Security-Playground.webp" alt="Security Playground" class="project-image" width="1000" height="461" loading="lazy" decoding="async">
         </div>
         <div class="project-content">
-          <h3 class="project-title">Security Playground</h3>
-          <p class="project-description">موقع تدريبي بسيط مخصص لمحبي ومتعلمي الأمن السيبراني يهدف إلى توفير بيئة آمنة
-            يمكن من خلالها ممارسة واكتساب مهارات الحماية واكتشاف الثغرات تم تصميم المنصة لتكون نقطة انطلاق للمبتدئين في
-            هذا المجال مع توفير تحديات وأمثلة عملية تساعد على الفهم التطبيقي لمفاهيم الأمن السيبراني بشكل سهل وبسيط</p>
+          <h3 class="project-title"><span data-lang="ar">Security Playground</span><span data-lang="en" style="display: none;">Security Playground</span></h3>
+          <p class="project-description"><span data-lang="ar">موقع تدريبي بسيط مخصص لمحبي ومتعلمي الأمن السيبراني يهدف إلى توفير بيئة آمنة يمكن من خلالها ممارسة واكتساب مهارات الحماية واكتشاف الثغرات تم تصميم المنصة لتكون نقطة انطلاق للمبتدئين في هذا المجال مع توفير تحديات وأمثلة عملية تساعد على الفهم التطبيقي لمفاهيم الأمن السيبراني بشكل سهل وبسيط</span><span data-lang="en" style="display: none;">A simple training site for cybersecurity lovers and learners, providing a safe environment to practice protection skills and discover vulnerabilities. It is designed as a starting point for beginners, with challenges and practical examples that make cybersecurity concepts easy to understand.</span></p>
           <div class="project-tech">
             <span class="tech-tag">HTML</span>
             <span class="tech-tag">CSS</span>
@@ -48,10 +54,10 @@
           </div>
           <div class="project-links">
             <a href="https://github.com/AhmadKaddah/Security-Playground" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-github"></i> عرض الكود
+              <i class="fab fa-github"></i> <span data-lang="ar">عرض الكود</span><span data-lang="en" style="display: none;">View Code</span>
             </a>
             <a href="https://ahmadkaddah.github.io/Security-Playground/" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fas fa-external-link-alt"></i> عرض المشروع
+              <i class="fas fa-external-link-alt"></i> <span data-lang="ar">عرض المشروع</span><span data-lang="en" style="display: none;">View Project</span>
             </a>
           </div>
         </div>
@@ -62,8 +68,8 @@
           <img src="./ChromaDash.svg" alt="ChromaDash" class="project-image" width="1200" height="480" loading="lazy" decoding="async">
         </div>
         <div class="project-content">
-          <h3 class="project-title">ChromaDash</h3>
-          <p class="project-description">استوديو لوحات ألوان وتدرجات للمصممين والمطورين، فيه توليد تناغمات لونية وفاحص تباين WCAG واستخراج ألوان من الصور، وبيشتغل كتطبيق PWA بدون إنترنت.</p>
+          <h3 class="project-title"><span data-lang="ar">ChromaDash</span><span data-lang="en" style="display: none;">ChromaDash</span></h3>
+          <p class="project-description"><span data-lang="ar">استوديو لوحات ألوان وتدرجات للمصممين والمطورين، فيه توليد تناغمات لونية وفاحص تباين WCAG واستخراج ألوان من الصور، وبيشتغل كتطبيق PWA بدون إنترنت.</span><span data-lang="en" style="display: none;">A color palette and gradient studio for designers and developers, with color harmony generation, a WCAG contrast checker, and color extraction from images. It works as a PWA offline.</span></p>
           <div class="project-tech">
             <span class="tech-tag">HTML</span>
             <span class="tech-tag">CSS</span>
@@ -72,10 +78,10 @@
           </div>
           <div class="project-links">
             <a href="https://github.com/AhmadKaddah/ChromaDash" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-github"></i> عرض الكود
+              <i class="fab fa-github"></i> <span data-lang="ar">عرض الكود</span><span data-lang="en" style="display: none;">View Code</span>
             </a>
             <a href="https://ahmadkaddah.github.io/ChromaDash/" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fas fa-external-link-alt"></i> عرض المشروع
+              <i class="fas fa-external-link-alt"></i> <span data-lang="ar">عرض المشروع</span><span data-lang="en" style="display: none;">View Project</span>
             </a>
           </div>
         </div>
@@ -86,10 +92,8 @@
           <img src="./Tarek-Alkaer.webp" alt="طريق الخير" class="project-image" width="1000" height="462" loading="lazy" decoding="async">
         </div>
         <div class="project-content">
-          <h3 class="project-title">طريق الخير</h3>
-          <p class="project-description">منصة إسلامية متكاملة تقدم مجموعة متنوعة من الأدوات والخدمات الدينية تشمل
-            مسابقات دينية تفاعلية وعداد للختمة لمتابعة قراءة القرآن الكريم، ومشاريع للصدقة الجارية بالإضافة إلى محتوى
-            إسلامي متنوع يهدف إلى تعزيز المعرفة الدينية وتسهيل الممارسات الإسلامية اليومية بواجهة سهلة الاستخدام</p>
+          <h3 class="project-title"><span data-lang="ar">طريق الخير</span><span data-lang="en" style="display: none;">Tarek Al-Khair</span></h3>
+          <p class="project-description"><span data-lang="ar">منصة إسلامية متكاملة تقدم مجموعة متنوعة من الأدوات والخدمات الدينية تشمل مسابقات دينية تفاعلية وعداد للختمة لمتابعة قراءة القرآن الكريم، ومشاريع للصدقة الجارية بالإضافة إلى محتوى إسلامي متنوع يهدف إلى تعزيز المعرفة الدينية وتسهيل الممارسات الإسلامية اليومية بواجهة سهلة الاستخدام</span><span data-lang="en" style="display: none;">An Islamic platform with interactive religious quizzes, a khatma counter for tracking Quran reading, ongoing-charity projects, and varied Islamic content to support daily practice, in an easy-to-use interface.</span></p>
           <div class="project-tech">
             <span class="tech-tag">HTML</span>
             <span class="tech-tag">CSS</span>
@@ -98,10 +102,10 @@
           </div>
           <div class="project-links">
             <a href="https://github.com/AhmadKaddah/Tarek-Alkaer" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-github"></i> عرض الكود
+              <i class="fab fa-github"></i> <span data-lang="ar">عرض الكود</span><span data-lang="en" style="display: none;">View Code</span>
             </a>
             <a href="https://ahmadkaddah.github.io/Tarek-Alkaer/" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fas fa-external-link-alt"></i> عرض المشروع
+              <i class="fas fa-external-link-alt"></i> <span data-lang="ar">عرض المشروع</span><span data-lang="en" style="display: none;">View Project</span>
             </a>
           </div>
         </div>
@@ -112,9 +116,8 @@
           <img src="./ecommerc-Shop.webp" alt="متجر ملابس" class="project-image" width="1000" height="462" loading="lazy" decoding="async">
         </div>
         <div class="project-content">
-          <h3 class="project-title">متجر ملابس</h3>
-          <p class="project-description">منصة إلكترونية متكاملة لبيع الملابس تتميز بواجهة مستخدم سهلة الاستخدام وتصميم
-            جذاب يوفر المتجر تجربة تسوق سلسة مع عرض المنتجات بطريقة احترافية وخيارات تصفية متعددة</p>
+          <h3 class="project-title"><span data-lang="ar">متجر ملابس</span><span data-lang="en" style="display: none;">Clothing Store</span></h3>
+          <p class="project-description"><span data-lang="ar">منصة إلكترونية متكاملة لبيع الملابس تتميز بواجهة مستخدم سهلة الاستخدام وتصميم جذاب يوفر المتجر تجربة تسوق سلسة مع عرض المنتجات بطريقة احترافية وخيارات تصفية متعددة</span><span data-lang="en" style="display: none;">A complete online clothing store with an easy interface and attractive design, offering a smooth shopping experience with professional product display and multiple filtering options.</span></p>
           <div class="project-tech">
             <span class="tech-tag">HTML</span>
             <span class="tech-tag">CSS</span>
@@ -124,10 +127,10 @@
           </div>
           <div class="project-links">
             <a href="https://github.com/AhmadKaddah/ecommerce-shop" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-github"></i> عرض الكود
+              <i class="fab fa-github"></i> <span data-lang="ar">عرض الكود</span><span data-lang="en" style="display: none;">View Code</span>
             </a>
             <a href="https://ahmadkaddah.github.io/ecommerce-shop/" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fas fa-external-link-alt"></i> عرض المشروع
+              <i class="fas fa-external-link-alt"></i> <span data-lang="ar">عرض المشروع</span><span data-lang="en" style="display: none;">View Project</span>
             </a>
           </div>
         </div>
@@ -138,10 +141,8 @@
           <img src="./todo.webp" alt="متتبع المهام" class="project-image" width="1000" height="454" loading="lazy" decoding="async">
         </div>
         <div class="project-content">
-          <h3 class="project-title">To-Do</h3>
-          <p class="project-description">تطبيق ويب تفاعلي لإدارة المهام اليومية والعادات الشخصية يتيح للمستخدم إضافة
-            وحذف وتعديل المهام، مع إمكانية تصنيفها حسب الأولوية وتتبع الإنجاز يساعد التطبيق على تنظيم الوقت وزيادة
-            الإنتاجية من خلال واجهة بسيطة وسهلة الاستخدام</p>
+          <h3 class="project-title"><span data-lang="ar">To-Do</span><span data-lang="en" style="display: none;">To-Do</span></h3>
+          <p class="project-description"><span data-lang="ar">تطبيق ويب تفاعلي لإدارة المهام اليومية والعادات الشخصية يتيح للمستخدم إضافة وحذف وتعديل المهام، مع إمكانية تصنيفها حسب الأولوية وتتبع الإنجاز يساعد التطبيق على تنظيم الوقت وزيادة الإنتاجية من خلال واجهة بسيطة وسهلة الاستخدام</span><span data-lang="en" style="display: none;">An interactive web app for managing daily tasks and personal habits: add, delete, and edit tasks, sort them by priority, and track progress. It helps organize time and boost productivity through a simple interface.</span></p>
           <div class="project-tech">
             <span class="tech-tag">HTML</span>
             <span class="tech-tag">CSS</span>
@@ -149,10 +150,10 @@
           </div>
           <div class="project-links">
             <a href="https://github.com/AhmadKaddah/ToDo" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-github"></i> عرض الكود
+              <i class="fab fa-github"></i> <span data-lang="ar">عرض الكود</span><span data-lang="en" style="display: none;">View Code</span>
             </a>
             <a href="https://ahmadkaddah.github.io/ToDo/" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fas fa-external-link-alt"></i> عرض المشروع
+              <i class="fas fa-external-link-alt"></i> <span data-lang="ar">عرض المشروع</span><span data-lang="en" style="display: none;">View Project</span>
             </a>
           </div>
         </div>
@@ -163,8 +164,8 @@
           <img src="./passkey.svg" alt="passkey" class="project-image" width="1200" height="480" loading="lazy" decoding="async">
         </div>
         <div class="project-content">
-          <h3 class="project-title">passkey</h3>
-          <p class="project-description">مولد كلمات مرور آمنة بيشتغل محلياً بالمتصفح، مع حساب قوة كلمة المرور ووقت كسرها وفحص تسريبها عبر Have I Been Pwned، وبيشتغل كتطبيق PWA بدون إنترنت عدا فحص التسريب.</p>
+          <h3 class="project-title"><span data-lang="ar">passkey</span><span data-lang="en" style="display: none;">passkey</span></h3>
+          <p class="project-description"><span data-lang="ar">مولد كلمات مرور آمنة بيشتغل محلياً بالمتصفح، مع حساب قوة كلمة المرور ووقت كسرها وفحص تسريبها عبر Have I Been Pwned، وبيشتغل كتطبيق PWA بدون إنترنت عدا فحص التسريب.</span><span data-lang="en" style="display: none;">A secure password generator that runs locally in the browser, with password strength and crack-time calculation and a breach check via Have I Been Pwned. It works as a PWA offline, except the breach check.</span></p>
           <div class="project-tech">
             <span class="tech-tag">HTML</span>
             <span class="tech-tag">CSS</span>
@@ -173,10 +174,10 @@
           </div>
           <div class="project-links">
             <a href="https://github.com/AhmadKaddah/passkey" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-github"></i> عرض الكود
+              <i class="fab fa-github"></i> <span data-lang="ar">عرض الكود</span><span data-lang="en" style="display: none;">View Code</span>
             </a>
             <a href="https://ahmadkaddah.github.io/passkey/" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fas fa-external-link-alt"></i> عرض المشروع
+              <i class="fas fa-external-link-alt"></i> <span data-lang="ar">عرض المشروع</span><span data-lang="en" style="display: none;">View Project</span>
             </a>
           </div>
         </div>
@@ -187,10 +188,8 @@
           <img src="./LinkNova.webp" alt="LinkNova" class="project-image" width="1000" height="462" loading="lazy" decoding="async">
         </div>
         <div class="project-content">
-          <h3 class="project-title">LinkNova</h3>
-          <p class="project-description">موقع بسيط وعملي يتيح للمستخدمين جمع وتنظيم روابطهم المفضلة في مكان واحد بشكل
-            أنيق ومرتب تم تصميم المنصة لتكون بمثابة "لوحة وصل" شخصية يمكن من خلالها مشاركة أهم الروابط بسهولة مع الآخرين
-            سواء كانت حسابات اجتماعية مواقع مهمة أو مصادر معرفية</p>
+          <h3 class="project-title"><span data-lang="ar">LinkNova</span><span data-lang="en" style="display: none;">LinkNova</span></h3>
+          <p class="project-description"><span data-lang="ar">موقع بسيط وعملي يتيح للمستخدمين جمع وتنظيم روابطهم المفضلة في مكان واحد بشكل أنيق ومرتب تم تصميم المنصة لتكون بمثابة &quot;لوحة وصل&quot; شخصية يمكن من خلالها مشاركة أهم الروابط بسهولة مع الآخرين سواء كانت حسابات اجتماعية مواقع مهمة أو مصادر معرفية</span><span data-lang="en" style="display: none;">A simple, practical site to collect and organize your favorite links in one neat place — a personal link board to easily share social accounts, important sites, and knowledge sources.</span></p>
           <div class="project-tech">
             <span class="tech-tag">HTML</span>
             <span class="tech-tag">CSS</span>
@@ -198,10 +197,10 @@
           </div>
           <div class="project-links">
             <a href="https://github.com/AhmadKaddah/LinkNova" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-github"></i> عرض الكود
+              <i class="fab fa-github"></i> <span data-lang="ar">عرض الكود</span><span data-lang="en" style="display: none;">View Code</span>
             </a>
             <a href="https://ahmadkaddah.github.io/LinkNova/" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fas fa-external-link-alt"></i> عرض المشروع
+              <i class="fas fa-external-link-alt"></i> <span data-lang="ar">عرض المشروع</span><span data-lang="en" style="display: none;">View Project</span>
             </a>
           </div>
         </div>
@@ -212,10 +211,8 @@
           <img src="./listlyzer.webp" alt="محلل قوائم تشغيل يوتيوب" class="project-image" width="1000" height="454" loading="lazy" decoding="async">
         </div>
         <div class="project-content">
-          <h3 class="project-title">listlyzer</h3>
-          <p class="project-description">أداة تحليلية متقدمة لقوائم تشغيل يوتيوب تتيح للمستخدمين استخراج معلومات مفصلة
-            عن المحتوى مثل إجمالي مدة التشغيل وعدد الفيديوهات تعتمد الأداة على واجهة برمجة تطبيقات يوتيوب لتوفير تحليلات
-            دقيقة وشاملة بطريقة سهلة الاستخدام</p>
+          <h3 class="project-title"><span data-lang="ar">listlyzer</span><span data-lang="en" style="display: none;">listlyzer</span></h3>
+          <p class="project-description"><span data-lang="ar">أداة تحليلية متقدمة لقوائم تشغيل يوتيوب تتيح للمستخدمين استخراج معلومات مفصلة عن المحتوى مثل إجمالي مدة التشغيل وعدد الفيديوهات تعتمد الأداة على واجهة برمجة تطبيقات يوتيوب لتوفير تحليلات دقيقة وشاملة بطريقة سهلة الاستخدام</span><span data-lang="en" style="display: none;">An advanced YouTube playlist analyzer that extracts detailed information such as total play time and number of videos, using the YouTube API for accurate, easy-to-use analysis.</span></p>
           <div class="project-tech">
             <span class="tech-tag">HTML</span>
             <span class="tech-tag">CSS</span>
@@ -224,10 +221,10 @@
           </div>
           <div class="project-links">
             <a href="https://github.com/AhmadKaddah/listlyzer" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-github"></i> عرض الكود
+              <i class="fab fa-github"></i> <span data-lang="ar">عرض الكود</span><span data-lang="en" style="display: none;">View Code</span>
             </a>
             <a href="https://ahmadkaddah.github.io/listlyzer/" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fas fa-external-link-alt"></i> عرض المشروع
+              <i class="fas fa-external-link-alt"></i> <span data-lang="ar">عرض المشروع</span><span data-lang="en" style="display: none;">View Project</span>
             </a>
           </div>
         </div>
@@ -238,8 +235,8 @@
           <img src="./student-groups.svg" alt="نظام إدارة مجموعات الطلاب" class="project-image" width="1200" height="480" loading="lazy" decoding="async">
         </div>
         <div class="project-content">
-          <h3 class="project-title">نظام إدارة مجموعات الطلاب</h3>
-          <p class="project-description">مشروع رياضيات متقطعة تفاعلي بيشرح عمليات المجموعات على ثلاث مجموعات مواد، مع مخطط Venn والتحقق من العد بمبدأ الشمول والاستبعاد.</p>
+          <h3 class="project-title"><span data-lang="ar">نظام إدارة مجموعات الطلاب</span><span data-lang="en" style="display: none;">Student Group Management System</span></h3>
+          <p class="project-description"><span data-lang="ar">مشروع رياضيات متقطعة تفاعلي بيشرح عمليات المجموعات على ثلاث مجموعات مواد، مع مخطط Venn والتحقق من العد بمبدأ الشمول والاستبعاد.</span><span data-lang="en" style="display: none;">An interactive Discrete Mathematics project explaining set operations on three subject groups, with a Venn diagram and counting verification using inclusion–exclusion.</span></p>
           <div class="project-tech">
             <span class="tech-tag">HTML</span>
             <span class="tech-tag">CSS</span>
@@ -247,10 +244,10 @@
           </div>
           <div class="project-links">
             <a href="https://github.com/AhmadKaddah/student-group-management-system" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-github"></i> عرض الكود
+              <i class="fab fa-github"></i> <span data-lang="ar">عرض الكود</span><span data-lang="en" style="display: none;">View Code</span>
             </a>
             <a href="https://ahmadkaddah.github.io/student-group-management-system/" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fas fa-external-link-alt"></i> عرض المشروع
+              <i class="fas fa-external-link-alt"></i> <span data-lang="ar">عرض المشروع</span><span data-lang="en" style="display: none;">View Project</span>
             </a>
           </div>
         </div>
@@ -261,8 +258,8 @@
           <img src="./flowers.svg" alt="باقة أزهار مبرمجة" class="project-image" width="1200" height="480" loading="lazy" decoding="async">
         </div>
         <div class="project-content">
-          <h3 class="project-title">باقة أزهار مبرمجة</h3>
-          <p class="project-description">باقة أزهار متحركة بتنعمل كهدية وبتنبعت برابط أو رمز QR، مع تخصيص اسم المستلم والرسالة وحفظها كبطاقة هدية، وبتشتغل كتطبيق PWA بدون إنترنت.</p>
+          <h3 class="project-title"><span data-lang="ar">باقة أزهار مبرمجة</span><span data-lang="en" style="display: none;">Programmed Flower Bouquet</span></h3>
+          <p class="project-description"><span data-lang="ar">باقة أزهار متحركة بتنعمل كهدية وبتنبعت برابط أو رمز QR، مع تخصيص اسم المستلم والرسالة وحفظها كبطاقة هدية، وبتشتغل كتطبيق PWA بدون إنترنت.</span><span data-lang="en" style="display: none;">An animated flower bouquet made as a gift and sent by link or QR code, with recipient name and message customization saved as a gift card. It works as a PWA offline.</span></p>
           <div class="project-tech">
             <span class="tech-tag">HTML</span>
             <span class="tech-tag">CSS</span>
@@ -271,10 +268,10 @@
           </div>
           <div class="project-links">
             <a href="https://github.com/AhmadKaddah/flowers" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-github"></i> عرض الكود
+              <i class="fab fa-github"></i> <span data-lang="ar">عرض الكود</span><span data-lang="en" style="display: none;">View Code</span>
             </a>
             <a href="https://ahmadkaddah.github.io/flowers/" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fas fa-external-link-alt"></i> عرض المشروع
+              <i class="fas fa-external-link-alt"></i> <span data-lang="ar">عرض المشروع</span><span data-lang="en" style="display: none;">View Project</span>
             </a>
           </div>
         </div>
@@ -285,9 +282,8 @@
           <img src="./coffee-project.webp" alt="قهوة" class="project-image" width="1000" height="460" loading="lazy" decoding="async">
         </div>
         <div class="project-content">
-          <h3 class="project-title">قهوة</h3>
-          <p class="project-description">صفحة هبوط لبيع القهوة سواء كحبوب أو كمشروبات تم تصميمها باستخدام تقنيات متقدمة
-            لتوفير تجربة مستخدم سلسة وجذابة</p>
+          <h3 class="project-title"><span data-lang="ar">قهوة</span><span data-lang="en" style="display: none;">Coffee</span></h3>
+          <p class="project-description"><span data-lang="ar">صفحة هبوط لبيع القهوة سواء كحبوب أو كمشروبات تم تصميمها باستخدام تقنيات متقدمة لتوفير تجربة مستخدم سلسة وجذابة</span><span data-lang="en" style="display: none;">A landing page for selling coffee, as beans or drinks, built with advanced techniques for a smooth, attractive user experience.</span></p>
           <div class="project-tech">
             <span class="tech-tag">HTML</span>
             <span class="tech-tag">CSS</span>
@@ -297,10 +293,10 @@
           </div>
           <div class="project-links">
             <a href="https://github.com/AhmadKaddah/coffee-project" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-github"></i> عرض الكود
+              <i class="fab fa-github"></i> <span data-lang="ar">عرض الكود</span><span data-lang="en" style="display: none;">View Code</span>
             </a>
             <a href="https://ahmadkaddah.github.io/coffee-project/" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fas fa-external-link-alt"></i> عرض المشروع
+              <i class="fas fa-external-link-alt"></i> <span data-lang="ar">عرض المشروع</span><span data-lang="en" style="display: none;">View Project</span>
             </a>
           </div>
         </div>
@@ -311,9 +307,8 @@
           <img src="./Youtuby-Hsoub.webp" alt="يوتيوبي" class="project-image" width="1000" height="460" loading="lazy" decoding="async">
         </div>
         <div class="project-content">
-          <h3 class="project-title">يوتيوبي</h3>
-          <p class="project-description">صفحة هبوط تشبه واجهة اليوتيوب تم تصميمها باستخدام تقنيات الويب الأساسية لعرض
-            المحتوى بطريقة جذابة وسهلة الاستخدام</p>
+          <h3 class="project-title"><span data-lang="ar">يوتيوبي</span><span data-lang="en" style="display: none;">Youtuby</span></h3>
+          <p class="project-description"><span data-lang="ar">صفحة هبوط تشبه واجهة اليوتيوب تم تصميمها باستخدام تقنيات الويب الأساسية لعرض المحتوى بطريقة جذابة وسهلة الاستخدام</span><span data-lang="en" style="display: none;">A landing page resembling the YouTube interface, built with basic web technologies to display content in an attractive, easy-to-use way.</span></p>
           <div class="project-tech">
             <span class="tech-tag">HTML</span>
             <span class="tech-tag">CSS</span>
@@ -321,10 +316,10 @@
           </div>
           <div class="project-links">
             <a href="https://github.com/AhmadKaddah/Youtuby-Hsoub" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-github"></i> عرض الكود
+              <i class="fab fa-github"></i> <span data-lang="ar">عرض الكود</span><span data-lang="en" style="display: none;">View Code</span>
             </a>
             <a href="https://ahmadkaddah.github.io/Youtuby-Hsoub/" class="project-link" target="_blank" rel="noopener noreferrer">
-              <i class="fas fa-external-link-alt"></i> عرض المشروع
+              <i class="fas fa-external-link-alt"></i> <span data-lang="ar">عرض المشروع</span><span data-lang="en" style="display: none;">View Project</span>
             </a>
           </div>
         </div>
@@ -343,7 +338,7 @@
     </div>
   </div>
 
-  <script src="./script.js?v=2"></script>
+  <script src="./script.js?v=3"></script>
 </body>
 
 </html>

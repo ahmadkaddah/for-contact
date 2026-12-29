@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     initStudio();
-    updateFooterDate();
+    updateFooterDate(localStorage.getItem('language') || 'ar');
 });
 
 // Firebase web config identifies the project; it is not a secret.
@@ -431,6 +431,7 @@ function displayGallery(images) {
         img.alt = 'صورة من الاستديو';
         img.className = 'lazy-img';
         img.decoding = 'async';
+        img.loading = 'lazy';
         front.appendChild(img);
 
         const expandBtn = document.createElement('button');

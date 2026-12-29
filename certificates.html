@@ -15,51 +15,59 @@
   <title>شهاداتي | Ahmad Kaddah</title>
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
 <body>
   <div class="container">
-    <a href="index.html" class="back-button">
-      <i class="fas fa-arrow-left"></i> العودة للصفحة الرئيسية
-    </a>
+    <div class="gallery-top-header">
+      <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i> <span data-lang="ar">العودة للصفحة الرئيسية</span><span data-lang="en" style="display: none;">Back to Home</span>
+      </a>
+      <div class="gallery-header-right">
+        <button type="button" class="lang-switch" id="langToggle" aria-label="Switch language / تغيير اللغة">
+          <i class="fas fa-language"></i>
+          <span>EN</span>
+        </button>
+      </div>
+    </div>
 <div class="dev-banner">
       <i class="fas fa-award"></i>
       <span data-lang="ar" style="display: block;">أسعى دائماً للتعلم واكتساب شهادات جديدة... رحلة المعرفة لا تنتهي</span>
       <span data-lang="en" style="display: none;">I'm always seeking to learn and earn new certificates... the journey of knowledge never ends!</span>
     </div>
-    <h1>شهاداتي</h1>
+    <h1><span data-lang="ar">شهاداتي</span><span data-lang="en" style="display: none;">My Certificates</span></h1>
     <div class="certificates-container">
       <div class="certificate-card">
         <img src="./Masar.webp" width="1400" height="1082" alt="شهادة تدريب Masar" class="certificate-image"
         loading="lazy" decoding="async">
-        <div class="certificate-title">تدريب مسار</div>
-        <div class="certificate-issuer">المركز الوطني الأردني للأمن السيبراني (NCSC)</div>
+        <div class="certificate-title"><span data-lang="ar">تدريب مسار</span><span data-lang="en" style="display: none;">Masar Training</span></div>
+        <div class="certificate-issuer"><span data-lang="ar">المركز الوطني الأردني للأمن السيبراني (NCSC)</span><span data-lang="en" style="display: none;">Jordan National Cyber Security Center (NCSC)</span></div>
         <div class="certificate-date">2024</div>
       </div>
 
       <div class="certificate-card">
         <img src="./Cyber-Warriors.webp" width="1400" height="1082" alt="شهادة تدريب Cyber Warriors" class="certificate-image"
         loading="lazy" decoding="async">
-        <div class="certificate-title">Cyber Warriors (CTF Training)</div>
-        <div class="certificate-issuer">المركز الوطني الأردني للأمن السيبراني (NCSC)</div>
+        <div class="certificate-title"><span data-lang="ar">Cyber Warriors (CTF Training)</span><span data-lang="en" style="display: none;">Cyber Warriors (CTF Training)</span></div>
+        <div class="certificate-issuer"><span data-lang="ar">المركز الوطني الأردني للأمن السيبراني (NCSC)</span><span data-lang="en" style="display: none;">Jordan National Cyber Security Center (NCSC)</span></div>
         <div class="certificate-date">2024</div>
       </div>
 
       <div class="certificate-card">
         <img src="./Threat-Landscape.webp" width="1400" height="1018" alt="شهادة إتمام دورة Threat Landscape" class="certificate-image"
         loading="lazy" decoding="async">
-        <div class="certificate-title">Introduction To The Threat Landscape 2.0</div>
-        <div class="certificate-issuer">Fortinet Training Institute</div>
+        <div class="certificate-title"><span data-lang="ar">Introduction To The Threat Landscape 2.0</span><span data-lang="en" style="display: none;">Introduction To The Threat Landscape 2.0</span></div>
+        <div class="certificate-issuer"><span data-lang="ar">Fortinet Training Institute</span><span data-lang="en" style="display: none;">Fortinet Training Institute</span></div>
         <div class="certificate-date">2024</div>
       </div>
 
       <div class="certificate-card">
         <img src="./hasoob.webp" width="1091" height="767" alt="شهادة في إدارة الأنظمة" class="certificate-image"
         loading="lazy" decoding="async">
-        <div class="certificate-title">دورة تطوير الواجهات الأمامية (Front-End Web Development)</div>
-        <div class="certificate-issuer">أكاديمية حسوب</div>
+        <div class="certificate-title"><span data-lang="ar">دورة تطوير الواجهات الأمامية (Front-End Web Development)</span><span data-lang="en" style="display: none;">Front-End Web Development Course</span></div>
+        <div class="certificate-issuer"><span data-lang="ar">أكاديمية حسوب</span><span data-lang="en" style="display: none;">Hsoub Academy</span></div>
         <div class="certificate-date">2021</div>
       </div>
 
@@ -80,7 +88,7 @@
     <img class="modal-content" id="expandedCertificate" alt="شهادة بحجم كبير">
   </div>
 
-  <script src="./script.js?v=2"></script>
+  <script src="./script.js?v=3"></script>
 
 </body>
 

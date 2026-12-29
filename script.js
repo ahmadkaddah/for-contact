@@ -8,8 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
         typeWriter(document.getElementById('typed-bio'), 'Computer Networks and Cyber Security');
     }
     initCertificateViewer();
-    initProjectsPage();
-    initCertificatesPage();
     initQREnvelope();
 });
 
@@ -78,6 +76,7 @@ function initLanguageToggle() {
     }
 
     updateTexts(translations[currentLang], currentLang);
+    updateFooterDate(currentLang);
 
     langToggle.addEventListener('click', () => {
         currentLang = currentLang === 'ar' ? 'en' : 'ar';
@@ -91,6 +90,16 @@ function initLanguageToggle() {
 }
 
 function updateTexts(texts, currentLang) {
+    // Page <title> follows the chosen language; visible text uses
+    // data-lang="ar/en" spans shown/hidden by CSS via html[lang].
+    const pageTitles = {
+        'projects.html': { ar: 'مشاريعي | Ahmad Kaddah', en: 'My Projects | Ahmad Kaddah' },
+        'certificates.html': { ar: 'شهاداتي | Ahmad Kaddah', en: 'My Certificates | Ahmad Kaddah' }
+    };
+    for (const [page, titles] of Object.entries(pageTitles)) {
+        if (window.location.pathname.includes(page)) document.title = titles[currentLang];
+    }
+
     const devBanner = document.querySelector('.dev-banner');
     if (devBanner) {
         const arSpan = devBanner.querySelector('span[data-lang="ar"]');
@@ -186,89 +195,6 @@ function initCertificateViewer() {
     document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') modal.style.display = 'none';
     });
-}
-
-function initCertificatesPage() {
-    if (window.location.pathname.includes('certificates.html')) {
-        const savedLang = localStorage.getItem('language') || 'ar';
-        const htmlElement = document.documentElement;
-        htmlElement.setAttribute('lang', savedLang);
-
-        const certificatesTranslations = {
-            ar: {
-                backButton: 'العودة للصفحة الرئيسية',
-                pageTitle: 'شهاداتي'
-            },
-            en: {
-                backButton: 'Back to Home',
-                pageTitle: 'My Certificates'
-            }
-        };
-
-        const texts = certificatesTranslations[savedLang];
-
-        document.querySelector('h1').textContent = texts.pageTitle;
-
-        const backButton = document.querySelector('.back-button');
-        if (backButton) {
-            const icon = backButton.querySelector('i');
-            backButton.textContent = '';
-            backButton.appendChild(icon);
-            backButton.appendChild(document.createTextNode(` ${texts.backButton}`));
-        }
-
-        updateFooterDate(savedLang);
-    }
-}
-
-function initProjectsPage() {
-    if (window.location.pathname.includes('projects.html')) {
-        const savedLang = localStorage.getItem('language') || 'ar';
-        const htmlElement = document.documentElement;
-        htmlElement.setAttribute('lang', savedLang);
-
-        const projectsTranslations = {
-            ar: {
-                backButton: 'العودة للصفحة الرئيسية',
-                pageTitle: 'مشاريعي',
-                viewCode: 'عرض الكود',
-                viewProject: 'عرض المشروع'
-            },
-            en: {
-                backButton: 'Back to Home',
-                pageTitle: 'My Projects',
-                viewCode: 'View Code',
-                viewProject: 'View Project'
-            }
-        };
-
-        const texts = projectsTranslations[savedLang];
-
-        document.querySelector('h1').textContent = texts.pageTitle;
-
-        const backButton = document.querySelector('.back-button');
-        if (backButton) {
-            const icon = backButton.querySelector('i');
-            backButton.textContent = '';
-            backButton.appendChild(icon);
-            backButton.appendChild(document.createTextNode(` ${texts.backButton}`));
-        }
-
-        const projectLinks = document.querySelectorAll('.project-link');
-        projectLinks.forEach(link => {
-            const icon = link.querySelector('i');
-            link.textContent = '';
-            link.appendChild(icon);
-
-            if (link.href.includes('github.com')) {
-                link.appendChild(document.createTextNode(` ${texts.viewCode}`));
-            } else {
-                link.appendChild(document.createTextNode(` ${texts.viewProject}`));
-            }
-        });
-
-        updateFooterDate(savedLang);
-    }
 }
 
 function initQREnvelope() {

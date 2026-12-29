@@ -1490,9 +1490,14 @@ h1 {
     font-size: 1.2em;
 }
 
+.gallery-container .empty-gallery {
+    grid-column: 1 / -1;
+}
+
 .gallery-container {
-    column-count: 2;
-    column-gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
     margin-top: 30px;
     margin-bottom: 30px;
 }
@@ -1502,10 +1507,8 @@ h1 {
     border-radius: 15px;
     cursor: pointer;
     background: transparent;
-    display: inline-block;
     width: 100%;
-    margin-bottom: 20px;
-    break-inside: avoid;
+    aspect-ratio: 1 / 1;
     perspective: 1000px;
 }
 
@@ -1629,8 +1632,8 @@ body.is-admin .gallery-item:hover .gallery-item-front {
 
 .gallery-item img {
     width: 100%;
-    height: auto;
-    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
     display: block;
     border-radius: 15px;
     opacity: 0;
@@ -1655,7 +1658,7 @@ body.is-admin .gallery-item:hover .gallery-item-front {
 }
 
 .gallery-item.skeleton-card {
-    min-height: 220px;
+    aspect-ratio: 1 / 1;
     border-radius: 15px;
     background: linear-gradient(
         90deg,
@@ -1665,8 +1668,6 @@ body.is-admin .gallery-item:hover .gallery-item-front {
     );
     background-size: 200% 100%;
     animation: shimmer 1.5s infinite;
-    break-inside: avoid;
-    margin-bottom: 16px;
 }
 
 @keyframes shimmer {
@@ -1676,13 +1677,14 @@ body.is-admin .gallery-item:hover .gallery-item-front {
 
 @media screen and (max-width: 900px) {
     .gallery-container {
-        column-count: 2;
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
 @media screen and (max-width: 600px) {
     .gallery-container {
-        column-count: 1;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
     }
 }
 
