@@ -2703,3 +2703,27 @@ html[lang="en"] .certificate-card {
 @media (prefers-reduced-motion: reduce) {
     .envelope-wrapper, .envelope-wrapper .letter, .bouquet-btn { transition: none; }
 }
+
+/* Envelope letter: no white card, blends into the site */
+.envelope-wrapper .letter {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+}
+.qr-image {
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.qr-text {
+    background: none;
+    -webkit-text-fill-color: #ffd6e0;
+    color: #ffd6e0;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+.share-btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(6px);
+}
+.share-btn:hover { background: rgba(255, 255, 255, 0.22); }
